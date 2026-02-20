@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tamagotchi</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1 class="title">Tamagotchi</h1>
+        <p class="subtitle">Adoptera ett husdjur och håll det glatt, mätt och utvilat.</p>
+      </header>
+
+      <main class="grid">
+        <section class="card" aria-labelledby="createHeading">
+          <h2 id="createHeading">Skapa husdjur</h2>
+
+          <form id="createPetForm" class="form">
+            <label class="field">
+              <span class="label">Namn</span>
+              <div class="row">
+                <input
+                  id="petNameInput"
+                  name="petName"
+                  type="text"
+                  placeholder="Skriv namn…"
+                  autocomplete="off"
+                />
+                <button id="randomNameBtn" type="button" class="btn btn-secondary">
+                  Slumpa
+                </button>
+              </div>
+              <small class="hint">Lämna tomt om du vill slumpa fram ett namn.</small>
+            </label>
+
+            <label class="field">
+              <span class="label">Djurtyp</span>
+              <select id="animalTypeSelect" name="animalType" required>
+                <option value="cat">Katt</option>
+                <option value="dog">Hund</option>
+                <option value="rabbit">Kanin</option>
+                <option value="fox">Räv</option>
+              </select>
+            </label>
+
+            <div class="row">
+              <button id="createPetBtn" class="btn" type="submit">Adoptera</button>
+              <p id="apiStatus" class="status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="card" aria-labelledby="petHeading">
+          <div class="pet-header">
+            <h2 id="petHeading">Ditt husdjur</h2>
+            <span id="petBadge" class="badge">Ingen adopterad ännu</span>
+          </div>
+
+          <div id="petView" class="pet-view is-empty">
+            <div class="pet-hero">
+              <div class="pet-image" aria-hidden="true">
+                <img id="petImage" class="pet-image-img" alt="" />
+                <span id="petImageFallback" class="pet-image-fallback">?</span>
+              </div>
+              <div class="pet-meta">
+                <p class="pet-name">
+                  <span class="muted">Namn:</span> <strong id="petName">-</strong>
+                </p>
+                <p class="pet-type">
+                  <span class="muted">Djurtyp:</span> <strong id="petType">-</strong>
+                </p>
+              </div>
+            </div>
+
+            <div class="stats">
+              <div class="stat">
+                <div class="stat-top">
+                  <span>Energy</span>
+                  <strong id="energyValue">50</strong>
+                </div>
+                <div class="bar"><div id="energyBar" class="fill" style="width: 50%"></div></div>
+              </div>
+              <div class="stat">
+                <div class="stat-top">
+                  <span>Fullness</span>
+                  <strong id="fullnessValue">50</strong>
+                </div>
+                <div class="bar">
+                  <div id="fullnessBar" class="fill" style="width: 50%"></div>
+                </div>
+              </div>
+              <div class="stat">
+                <div class="stat-top">
+                  <span>Happiness</span>
+                  <strong id="happinessValue">50</strong>
+                </div>
+                <div class="bar">
+                  <div id="happinessBar" class="fill" style="width: 50%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button id="napBtn" type="button" class="btn btn-secondary" disabled>Nap</button>
+              <button id="playBtn" type="button" class="btn btn-secondary" disabled>Play</button>
+              <button id="eatBtn" type="button" class="btn btn-secondary" disabled>Eat</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card history" aria-labelledby="historyHeading">
+          <div class="row space-between">
+            <h2 id="historyHeading">Historik</h2>
+            <button id="clearHistoryBtn" type="button" class="btn btn-tertiary">Rensa</button>
+          </div>
+          <textarea
+            id="historyBox"
+            class="history-box"
+            readonly
+            rows="12"
+            placeholder="Aktiviteter hamnar här…"
+          ></textarea>
+        </section>
+      </main>
+    </div>
+
+    <script src="./index.js" defer></script>
+  </body>
+</html>
